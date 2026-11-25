@@ -2,8 +2,11 @@ package com.krishna.studentmanagement.repository;
 
 //import org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import com.krishna.studentmanagement.model.Student;
 import java.util.List;
+
+//models
+import com.krishna.studentmanagement.model.Student;
+import com.krishna.studentmanagement.model.Course;
 
 //pagnation
 import org.springframework.data.domain.Page;
@@ -17,8 +20,8 @@ public interface StudentRepository extends JpaRepository<Student, Integer>
 
     Page<Student> findByNameContaining(String name, Pageable pageable);
 
-    List<Student> findByCourse(String course);
+    List<Student> findByCourse(Course course);
 
-    Page<Student> findByNameContainingAndCourse(String name, String course, Pageable page);
+    Page<Student> findByNameContainingAndCourse(String name, Course course, Pageable page);
     
 }

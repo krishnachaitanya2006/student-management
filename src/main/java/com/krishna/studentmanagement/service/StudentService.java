@@ -2,9 +2,12 @@ package com.krishna.studentmanagement.service;
 
 import org.springframework.stereotype.Service;
 
+//repoistories
 import com.krishna.studentmanagement.repository.StudentRepository;
+import com.krishna.studentmanagement.repository.CourseRepository;
 
 import com.krishna.studentmanagement.model.Student;
+import com.krishna.studentmanagement.model.Course;
 
 import com.krishna.studentmanagement.dto.CreateStudentRequest;
 import com.krishna.studentmanagement.dto.StudentResponse;
@@ -30,25 +33,33 @@ public class StudentService
 {
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
+    private final CourseRepository courseRepository;
 
     // Beans
-    public StudentService(StudentRepository studentRepository, StudentMapper studentMapper)
+    public StudentService(StudentRepository studentRepository, StudentMapper studentMapper, CourseRepository courseRepository)
     {
         this.studentRepository = studentRepository;
         this.studentMapper = studentMapper;
+        this.courseRepository = courseRepository;
     }
 
 
     //add student
     public StudentResponse addStudent(CreateStudentRequest request)
     {
+
+        //checking if the course exits before mapping it into a entity
+        Course course = courseRepository.findById(request.getCourseId()).orElseThrow(()-> new RuntimeException("Course not found"));
+        
         //mapping request to student (to insert into db)
         Student student = studentMapper.toEntity(request);
+        student.setCourse(course);
+        
 
        Student savedStudent = studentRepository.save(student);
 
         //mapping student into studentresponse(to send back the response after inserting)
-       StudentResponse response = studentMapper.toResponse(student);
+       StudentResponse response = studentMapper.toResponse(savedStudent);
 
        
        return response;
@@ -122,7 +133,7 @@ public class StudentService
     }
 
     //find by course
-    public List<StudentResponse> findByCourse(String course) {
+    public List<StudentResponse> findByCourse(Course course) {
 
         List<Student> students = studentRepository.findByCourse(course);
 
@@ -137,7 +148,7 @@ public class StudentService
 
     }
 
-    public Page<StudentResponse> findByNameContainingAndCourse(String name, String course, Pageable pageable) {
+    public Page<StudentResponse> findByNameContainingAndCourse(String name, Course course, Pageable pageable) {
 
         Page<Student> students = studentRepository.findByNameContainingAndCourse(name, course, pageable);
 

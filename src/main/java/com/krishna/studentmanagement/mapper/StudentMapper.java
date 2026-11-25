@@ -2,13 +2,19 @@ package com.krishna.studentmanagement.mapper;
 
 import org.springframework.stereotype.Component;
 
+//models
 import com.krishna.studentmanagement.model.Student;
+
+
+//dtos
 import com.krishna.studentmanagement.dto.CreateStudentRequest;
 import com.krishna.studentmanagement.dto.StudentResponse;
+
 
 @Component
 public class StudentMapper 
 {
+    
     //CreateStudentRequest -> Student entity
     public Student toEntity(CreateStudentRequest request)
     {
@@ -16,7 +22,7 @@ public class StudentMapper
         
         student.setName(request.getName());
         student.setAge(request.getAge());
-        student.setCourse(request.getCourse());
+        
 
         return student;
     }
@@ -29,10 +35,12 @@ public class StudentMapper
         response.setId(student.getId());
         response.setName(student.getName());
         response.setAge(student.getAge());
-        response.setCourse(student.getCourse());
+        response.setCourse(student.getCourse().getCourseName());
 
         return response;
     }
+
+    
 
     
 }

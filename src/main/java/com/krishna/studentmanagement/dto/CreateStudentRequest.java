@@ -3,6 +3,9 @@ package com.krishna.studentmanagement.dto;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
+import com.krishna.studentmanagement.model.Course;
+
+
 public class CreateStudentRequest 
 {
     @NotBlank(message="name cannot be blank")
@@ -11,9 +14,10 @@ public class CreateStudentRequest
     @Min(value = 1, message="age cannot be less that 1")
     private int age;
 
-    @NotBlank(message="course cannot be empty")
-    private String course;
+    @Min(1)
+    private int courseId;
 
+    //setters
     public void setName(String name)
     {
         this.name = name;
@@ -24,11 +28,12 @@ public class CreateStudentRequest
         this.age = age;
     }
 
-    public void setCourse(String course)
+    public void setCourse(int courseId)
     {
-        this.course = course;
+        this.courseId = courseId;
     }
 
+    //getters
     public String getName()
     {
         return this.name;
@@ -39,9 +44,9 @@ public class CreateStudentRequest
         return this.age;
     }
 
-    public String getCourse()
+    public int getCourseId()
     {
-        return this.course;
+        return this.courseId;
     }
     
 }

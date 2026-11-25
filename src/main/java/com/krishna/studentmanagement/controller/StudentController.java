@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 //for validating the incoming data
 import jakarta.validation.Valid;
 
+import com.krishna.studentmanagement.model.Course;
 //for student and studentservice objects, update
 import com.krishna.studentmanagement.model.Student;
 import com.krishna.studentmanagement.service.StudentService;
@@ -93,7 +94,7 @@ public class StudentController {
 
     //search by course
     @GetMapping("/students/search/course/{course}")
-    public List<StudentResponse> findByCourse(@PathVariable String course) {
+    public List<StudentResponse> findByCourse(@PathVariable Course course) {
 
         return studentService.findByCourse(course);
     }
@@ -102,7 +103,7 @@ public class StudentController {
     @GetMapping("/students/search")
     public Page<StudentResponse> findByNameContainingAndCourse(
             @RequestParam String name,
-            @RequestParam String course,
+            @RequestParam Course course,
             Pageable pageable) {
 
 

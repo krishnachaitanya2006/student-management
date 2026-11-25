@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 
 
 
@@ -18,7 +20,10 @@ public class Student
     private int id;
     private String name;
     private int age;
-    private String course;
+
+    @ManyToOne 
+    @JoinColumn(name = "course_id")
+    private Course course;
 
     //no arguments constructor
     public Student()
@@ -27,7 +32,7 @@ public class Student
     }
 
     //paramaterised constructor
-    public Student(int id, String name, int age, String course)
+    public Student(int id, String name, int age, Course course)
     {
         this.id = id;
         this.name = name;
@@ -51,7 +56,7 @@ public class Student
         this.age = age;
     }
 
-    public void setCourse(String course)
+    public void setCourse(Course course)
     {
         this.course = course;
     }
@@ -72,7 +77,7 @@ public class Student
         return this.age;
     }
 
-    public String getCourse()
+    public Course getCourse()
     {
         return this.course;
     }
