@@ -5,6 +5,9 @@ import org.springframework.stereotype.Component;
 //models
 import com.krishna.studentmanagement.model.Student;
 
+//dtos
+import com.krishna.studentmanagement.model.Course;
+
 
 //dtos
 import com.krishna.studentmanagement.dto.CreateStudentRequest;

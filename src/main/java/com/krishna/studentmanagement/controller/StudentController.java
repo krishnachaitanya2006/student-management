@@ -20,8 +20,8 @@ import com.krishna.studentmanagement.model.Course;
 //for student and studentservice objects, update
 import com.krishna.studentmanagement.model.Student;
 import com.krishna.studentmanagement.service.StudentService;
-import com.krishna.studentmanagement.dto.UpdateStudentRequest;
 
+import com.krishna.studentmanagement.dto.UpdateStudentRequest;
 import  com.krishna.studentmanagement.dto.CreateStudentRequest;
 import  com.krishna.studentmanagement.dto.StudentResponse;
 

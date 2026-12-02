@@ -11,8 +11,9 @@ public class UpdateStudentRequest {
     private String name;
     @Min(value = 1, message = "age cannot be less than 1")
     private int age;
-    @NotBlank(message="course cannot be blank")
-    private Course course;
+   
+    @Min(value = 1, message = "Age cant be less that 1")
+    private int courseId;
 
     //setters
     public void setName(String name)
@@ -26,9 +27,9 @@ public class UpdateStudentRequest {
         this.age = age;
     }
 
-    public void setCourse(Course course)
+    public void setCourse(int courseId)
     {
-        this.course = course;
+        this.courseId = courseId;
     }
 
     //getters
@@ -42,8 +43,8 @@ public class UpdateStudentRequest {
         return this.age;
     }
 
-    public Course getCourse()
+    public int getCourseId()
     {
-        return  this.course;
+        return  this.courseId;
     }
 }

@@ -16,14 +16,16 @@ public class Course {
     private int id;
     private String courseName;
 
+
     public Course () {
 
     }
-
+    
     public Course(String courseName) {
         this.courseName = courseName;
     }
 
+    //setters
     public void setCourseName(String courseName) {
         this.courseName = courseName;
     }

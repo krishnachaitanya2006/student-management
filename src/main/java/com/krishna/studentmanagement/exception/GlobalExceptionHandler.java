@@ -26,18 +26,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @ControllerAdvice
 public class GlobalExceptionHandler 
 {
-    @ExceptionHandler(StudentNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleStudentNotFound(StudentNotFoundException ex,  HttpServletRequest request)
-    {
-
-        ErrorResponse error = new ErrorResponse(
-            404,
-            ex.getMessage(),
-            request.getRequestURI()
-        );
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    }
+    
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ValidationError> handleValidationException(MethodArgumentNotValidException ex, HttpServletRequest request)
@@ -55,6 +44,23 @@ public class GlobalExceptionHandler
 
         return ResponseEntity.badRequest().body(error);
     }
+
+    
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFound(
+        ResourceNotFoundException ex,
+        HttpServletRequest request) {
+
+    ErrorResponse error = new ErrorResponse(
+        404,
+        ex.getMessage(),
+        request.getRequestURI()
+    );
+
+    return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(error);
+}
 
 
 

@@ -13,6 +13,7 @@ import com.krishna.studentmanagement.dto.CreateStudentRequest;
 import com.krishna.studentmanagement.dto.StudentResponse;
 import com.krishna.studentmanagement.dto.UpdateStudentRequest;
 
+import com.krishna.studentmanagement.exception.CourseNotFoundException;
 import com.krishna.studentmanagement.exception.StudentNotFoundException;
 
 import com.krishna.studentmanagement.mapper.StudentMapper;
@@ -49,7 +50,7 @@ public class StudentService
     {
 
         //checking if the course exits before mapping it into a entity
-        Course course = courseRepository.findById(request.getCourseId()).orElseThrow(()-> new RuntimeException("Course not found"));
+        Course course = courseRepository.findById(request.getCourseId()).orElseThrow(()-> new CourseNotFoundException("Course not found" + request.getCourseId()));
         
         //mapping request to student (to insert into db)
         Student student = studentMapper.toEntity(request);
@@ -111,9 +112,11 @@ public class StudentService
     {
         Student student = studentRepository.findById(id).orElseThrow(()-> new StudentNotFoundException("student not found"));
 
+        Course course = courseRepository.findById(updatedStudent.getCourseId()).orElseThrow(()-> new CourseNotFoundException("Course not found " + updatedStudent.getCourseId()));
+
         student.setName(updatedStudent.getName());
         student.setAge(updatedStudent.getAge());
-        student.setCourse(updatedStudent.getCourse());
+        student.setCourse(course);
 
         Student savedStudent = studentRepository.save(student);
 

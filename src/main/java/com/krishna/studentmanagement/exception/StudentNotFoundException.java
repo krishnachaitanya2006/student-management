@@ -1,6 +1,8 @@
 package com.krishna.studentmanagement.exception;
 
-public class StudentNotFoundException extends RuntimeException
+//import  com.krishna.studentmanagement.exception.GlobalExceptionHandler;
+
+public class StudentNotFoundException extends ResourceNotFoundException
 {
     public StudentNotFoundException(String message)
     {
