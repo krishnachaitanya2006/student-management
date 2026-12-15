@@ -27,7 +27,7 @@ import  com.krishna.studentmanagement.dto.StudentResponse;
 
 //pagination
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+//import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
@@ -103,11 +103,21 @@ public class StudentController {
     @GetMapping("/students/search")
     public Page<StudentResponse> findByNameContainingAndCourse(
             @RequestParam String name,
-            @RequestParam Course course,
+            @RequestParam String courseName,
             Pageable pageable) {
 
 
-                return studentService.findByNameContainingAndCourse(name, course, pageable);
+                return studentService.findByNameContainingAndCourseName(name, courseName, pageable);
+            }
+
+    //search by age between
+    @GetMapping("/students/filter/age")
+    public Page<StudentResponse> findByAgeBetween(
+            @RequestParam int minAge,
+            @RequestParam int maxAge,
+            Pageable pageable) {
+
+        return studentService.findByAgeBetween(minAge, maxAge, pageable);
             }
     // ------------------------------------------------------------------------------ //
 

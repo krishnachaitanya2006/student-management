@@ -22,6 +22,14 @@ public interface StudentRepository extends JpaRepository<Student, Integer>
 
     List<Student> findByCourse(Course course);
 
-    Page<Student> findByNameContainingAndCourse(String name, Course course, Pageable page);
+    Page<Student> findByNameContainingAndCourse_CourseName(String name, String courseName, Pageable page);
+
+    Page<Student> findByAgeBetween(
+        int minAge,
+        int maxAge,
+        Pageable page
+    );
+
+    boolean existsByCourse_Id(int courseId);
     
 }

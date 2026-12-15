@@ -63,6 +63,35 @@ public class GlobalExceptionHandler
 }
 
 
+@ExceptionHandler(CourseAlreadyExistsException.class)
+public ResponseEntity<ErrorResponse> handleCourseAlreadyExists(
+        CourseAlreadyExistsException ex,
+        HttpServletRequest request) {
+
+    ErrorResponse error = new ErrorResponse(
+        409,
+        ex.getMessage(),
+        request.getRequestURI()
+    );
+
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+}
+
+@ExceptionHandler(CourseInUseException.class)
+public ResponseEntity<ErrorResponse> handleCourseInUse(
+        CourseInUseException ex,
+        HttpServletRequest request) {
+
+    ErrorResponse error = new ErrorResponse(
+        409,
+        ex.getMessage(),
+        request.getRequestURI()
+    );
+
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+}
+
+
 
     
 }

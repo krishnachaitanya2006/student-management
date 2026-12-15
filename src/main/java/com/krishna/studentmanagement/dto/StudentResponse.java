@@ -1,6 +1,6 @@
 package com.krishna.studentmanagement.dto;
 
-import com.krishna.studentmanagement.model.Course;
+//import com.krishna.studentmanagement.model.Course;
 
 public class StudentResponse 
 {

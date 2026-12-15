@@ -151,11 +151,18 @@ public class StudentService
 
     }
 
-    public Page<StudentResponse> findByNameContainingAndCourse(String name, Course course, Pageable pageable) {
+    public Page<StudentResponse> findByNameContainingAndCourseName(String name, String courseName, Pageable pageable) {
 
-        Page<Student> students = studentRepository.findByNameContainingAndCourse(name, course, pageable);
+        Page<Student> students = studentRepository.findByNameContainingAndCourse_CourseName(name, courseName, pageable);
 
         //List<StudentResponse> response = new ArrayList<>();
+
+        return students.map(studentMapper::toResponse);
+    }
+
+    //find by age between
+    public Page<StudentResponse> findByAgeBetween(int minAge, int maxAge, Pageable page) {
+        Page<Student> students = studentRepository.findByAgeBetween(minAge, maxAge, page);
 
         return students.map(studentMapper::toResponse);
     }

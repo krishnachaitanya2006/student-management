@@ -3,7 +3,7 @@ package com.krishna.studentmanagement.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Min;
 
-import com.krishna.studentmanagement.model.Course;
+//import com.krishna.studentmanagement.model.Course;
 
 public class UpdateStudentRequest {
 
